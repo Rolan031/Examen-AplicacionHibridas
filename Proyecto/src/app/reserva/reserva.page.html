@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Ejercicio Reserva de Hotel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="reserva-page">
+    <section class="form-card">
+      <div class="intro">
+        <h1>Registra tu reserva</h1>
+        <p>Completa los datos de tu estadía para confirmar la habitación.</p>
+      </div>
+
+      <form [formGroup]="reservaForm" (ngSubmit)="reservar()" novalidate>
+        <ion-item [class.invalid]="esInvalido('nombre')">
+          <ion-label position="stacked">Nombre del cliente</ion-label>
+          <ion-input formControlName="nombre" type="text" placeholder="Indique su nombre y apellido" autocomplete="name"></ion-input>
+        </ion-item>
+        @if (tieneError('nombre', 'required')) {
+        <p class="error-message">El nombre es obligatorio.</p>
+        }
+
+        <ion-item [class.invalid]="esInvalido('fechaIngreso')">
+          <ion-label position="stacked">Fecha de ingreso</ion-label>
+          <ion-input formControlName="fechaIngreso" type="date" [min]="fechaMinima"></ion-input>
+        </ion-item>
+        @if (tieneError('fechaIngreso', 'required')) {
+        <p class="error-message">La fecha de ingreso es obligatoria.</p>
+        } @else if (tieneError('fechaIngreso', 'fechaAnterior')) {
+        <p class="error-message">La fecha no puede ser anterior a hoy.</p>
+        }
+
+        <ion-item [class.invalid]="esInvalido('noches')">
+          <ion-label position="stacked">Número de noches</ion-label>
+          <ion-input formControlName="noches" type="number" min="1" step="1" placeholder="El numero de noches debe ser mayor a 0"></ion-input>
+        </ion-item>
+        @if (tieneError('noches', 'required')) {
+        <p class="error-message">Indica el número de noches.</p>
+        } @else if (tieneError('noches', 'min')) {
+        <p class="error-message">El número de noches debe ser mayor a 0.</p>
+        }
+
+        <ion-item [class.invalid]="esInvalido('habitacion')">
+          <ion-label position="stacked">Número de habitación</ion-label>
+          <ion-input
+            formControlName="habitacion"
+            type="number"
+            inputmode="numeric"
+            maxlength="3"
+            placeholder="Ejemplo: 205"
+          ></ion-input>
+        </ion-item>
+        @if (tieneError('habitacion', 'required')) {
+        <p class="error-message">El número de habitación es obligatorio.</p>
+        } @else if (tieneError('habitacion', 'pattern')) {
+        <p class="error-message">Debe contener exactamente 3 dígitos.</p>
+        }
+
+        <ion-button  type="submit" expand="block" [disabled]="reservaForm.invalid">
+          Reservar
+        </ion-button>
+      </form>
+    </section>
+  </main>
+</ion-content>

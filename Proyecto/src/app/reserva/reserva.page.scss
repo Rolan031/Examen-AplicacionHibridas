@@ -1,0 +1,73 @@
+:host {
+  --page-background: #f4f7fb;
+  display: block;
+}
+
+ion-content {
+  --background: var(--page-background);
+}
+
+.reserva-page {
+  display: flex;
+  justify-content: center;
+  min-height: 100%;
+  padding: 32px 20px;
+}
+
+.form-card {
+  align-self: flex-start;
+  width: min(100%, 560px);
+  padding: 28px;
+  border: 1px solid #e1e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgb(34 63 97 / 10%);
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+
+h1 {
+  margin: 0 0 8px;
+  color: #172b4d;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+}
+
+.intro p:last-child {
+  margin: 0;
+  color: #607089;
+}
+
+ion-item {
+  --background: #f8fafc;
+  --border-color: #dbe4ee;
+  --border-radius: 10px;
+  --highlight-color-focused: var(--ion-color-primary);
+  margin-bottom: 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+ion-item.invalid {
+  --border-color: #d84a4a;
+}
+
+.error-message {
+  margin: 0 4px 12px;
+  color: #c03939;
+  font-size: 0.8rem;
+}
+
+
+
+@media (max-width: 480px) {
+  .reserva-page {
+    padding: 20px 12px;
+  }
+
+  .form-card {
+    padding: 22px 16px;
+  }
+}
