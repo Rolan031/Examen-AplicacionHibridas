@@ -11,7 +11,6 @@
         <h1>Registra tu reserva</h1>
         <p>Completa los datos de tu estadía para confirmar la habitación.</p>
       </div>
-
       <form [formGroup]="reservaForm" (ngSubmit)="reservar()" novalidate>
         <ion-item [class.invalid]="esInvalido('nombre')">
           <ion-label position="stacked">Nombre del cliente</ion-label>
